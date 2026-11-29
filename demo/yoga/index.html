@@ -622,7 +622,7 @@ const price=()=>$('#first').checked?'150 грн':{one:'280 грн',have:'з аб
 function sum(){const c=B.c&&ALL[B.c],k=c?c.k:B.k,s=$('#sum');
  s.innerHTML=c?`<b>${C[c.k][0]}</b>${whenS(c)} · ${price()}`:`<b>${k?C[k][0]:'Оберіть заняття й час'}</b>${k?'Оберіть дату й час':'Перше заняття 150 грн, разове 280'}`;
  s.classList.toggle('bad',tried&&!c);
- const lv=$('#first').checked&&k&&C[k][2]=='середній рівень',h=$('#lvH');h.hidden=!lv;if(lv)h.textContent=`${C[k][0]} — заняття середнього рівня. Якщо йогою ще не займались, на перше радимо Хатху, Розтяжку чи Йогу для спини.`}
+ const lv=$('#first').checked&&k&&C[k][2]=='середній рівень',h=$('#lvH');h.hidden=!lv;if(lv)h.textContent=`${C[k][0]}: заняття середнього рівня. Якщо йогою ще не займались, на перше радимо Хатху, Розтяжку чи Йогу для спини.`}
 function payV(){$('#payW').hidden=$('#first').checked;sum()}
 $('#first').addEventListener('change',()=>{$('#fsE').textContent='';payV()});
 $('#pay').addEventListener('change',sum);

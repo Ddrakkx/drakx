@@ -57,7 +57,7 @@ h1,h2,h3{margin:0;font-family:var(--fd);font-weight:400;line-height:1.12;letter-
 .nav{display:flex;gap:2px;margin-left:auto}
 .nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;color:var(--mu);text-decoration:none;font-weight:500}
 .nav a:hover{color:var(--tx);background:var(--bg2)}
-.hd .btn{min-height:44px;padding:0 18px;font-size:15px}
+.hd .btn{min-height:44px;padding:0 18px;font-size:15px;white-space:nowrap}#vitrina,#faq,#where{scroll-margin-top:24px}
 /* hero */
 .hero{padding:clamp(12px,3vw,40px) 0 clamp(56px,8vw,104px)}
 .hero-in{display:grid;gap:36px;align-items:center}
@@ -313,7 +313,7 @@ dialog[open]{animation:up var(--t3) var(--e)}
  .sum .btn{padding:0 16px}
  .wk-f .btn{width:100%}
 }
-@media (max-width:379px){.demo .xs{display:none}.demo .wrap{gap:0 10px}.logo span{display:none}}
+@media (max-width:479px){.demo .xs{display:none}.demo .wrap{gap:0 10px}}@media (max-width:379px){.logo span{display:none}}
 @media (min-width:960px){
  .hero-in{grid-template-columns:1.1fr .9fr;gap:64px}
  .bgrid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:start}
@@ -344,7 +344,7 @@ dialog[open]{animation:up var(--t3) var(--e)}
  <div class="wrap hero-in">
   <div>
    <h1>Торти на замовлення у <em>Вінниці</em></h1>
-   <p class="lead">Оберіть гостей, начинку й декор — ціну й найближчу дату побачите одразу. Без дзвінків і питань «а скільки це коштуватиме?».</p>
+   <p class="lead">Оберіть гостей, начинку й декор: ціну й найближчу дату побачите одразу. Без дзвінків і питань «а скільки це коштуватиме?».</p>
    <ul class="facts"><li>торт від 1&nbsp;380&nbsp;грн (1,5&nbsp;кг)</li><li>920–1&nbsp;290&nbsp;грн за&nbsp;кг</li><li>готуємо від 2 днів</li><li>доставка по місту від 150&nbsp;грн</li></ul>
    <div class="ctas"><a class="btn" href="#builder">Зібрати свій торт</a><a class="btn btn-ghost" href="#works">Наші торти</a></div>
   </div>
@@ -369,7 +369,7 @@ dialog[open]{animation:up var(--t3) var(--e)}
     <small>Схема для розрахунку ціни, дизайн узгодимо в Telegram</small>
    </div>
    <div class="ctrl">
-    <p class="tiny m-only" style="margin:-8px 0 -16px">Малюнок угорі — схема для розрахунку ціни, дизайн узгодимо в Telegram.</p>
+    <p class="tiny m-only" style="margin:-8px 0 -16px">Малюнок угорі потрібен для розрахунку ціни, дизайн узгодимо в Telegram.</p>
     <div class="st">
      <h3 id="g-h">1. Скільки гостей</h3>
      <div class="gst"><div class="step" role="group" aria-labelledby="g-h"><button type="button" data-g="-1" aria-label="Менше гостей">−</button><output id="g-o">12</output><button type="button" data-g="1" aria-label="Більше гостей">+</button></div><p id="g-p"></p></div>
@@ -478,7 +478,7 @@ dialog[open]{animation:up var(--t3) var(--e)}
  <div class="own-in">
   <div>
    <p class="eyb">Для власника</p>
-   <h2 id="ow-h">Такий сайт — для вашої кондитерської</h2>
+   <h2 id="ow-h">Такий сайт для вашої кондитерської</h2>
    <ul class="own-l">
     <li><b>Заявки приходять вам у Telegram</b><span>Уже готові: хто замовив, який торт, вага, дата, напис і як звʼязатися з клієнтом.</span></li>
     <li><b>Ціни, начинки й вихідні змінюєте самі</b><span>Через Telegram-бота, або напишіть розробнику, і він оновить. Конструктор і найближчі дати перерахуються самі.</span></li>
@@ -687,7 +687,7 @@ function calRender(){
  for(let i=0;i<63;i++){const d=new Date(s0.getFullYear(),s0.getMonth(),s0.getDate()+i);
   if(i&&d.getDate()==1)h+=mn(d)+'<span></span>'.repeat((d.getDay()+6)%7);
   if(d<t){h+='<span></span>';continue}
-  const mo=d.getDay()==1,off=d<e||mo,td=+d==+t,why=mo?' — вихідний':d<e?' — ще не встигнемо':'';
+  const mo=d.getDay()==1,off=d<e||mo,td=+d==+t,why=mo?' · вихідний':d<e?' · ще не встигнемо':'';
   h+=`<label class="day${td?' today':''}"><input type="radio" name="day" value="${+d}"${off?' disabled':''}${+d==+sel?' checked':''} aria-label="${td?'сьогодні, ':''}${dfmt(d)}${why}"><span>${d.getDate()}</span></label>`}
  $('#cal').innerHTML=h;
  $('#cal-l').textContent=`Найраніше: ${dfmt(e)}. Перекреслені дні недоступні: торт ще не буде готовий або вихідний.`;
@@ -697,7 +697,7 @@ $('#cal').addEventListener('change',e=>{sel=new Date(+e.target.value)});
 $('#tm').addEventListener('change',e=>{tsel=+e.target.value;hr=parseInt((dl()?DELV:PICK)[tsel]);$('#tm-e').hidden=true});
 $$('input[name=dl]').forEach(r=>r.addEventListener('change',()=>{tmRender();sub();if(dl())$('#adr').focus()}));
 const when=()=>`${dl()?'доставка':'самовивіз'}, ${dshort(sel)} ${dl()?'':'о '}${(dl()?DELV:PICK)[tsel]}`;
-function recap(){const c=calc(),T=total();$('#rcp').innerHTML=`<b>${esc(c.f[0])}, ${kgf(c.k)} кг</b>${st.ins?`<span>Напис: «${esc(st.ins)}»</span>`:''}<span>${esc(when())}${dl()?', '+esc($('#adr').value.trim()):''}</span><span>Разом ${N(T)}${G}${dl()?' з доставкою':''}, передоплата 30% — ${N(Math.round(T*.3))}${G}</span>`;$('#o-send').textContent=`Надіслати · ${N(T)}${G}`}
+function recap(){const c=calc(),T=total();$('#rcp').innerHTML=`<b>${esc(c.f[0])}, ${kgf(c.k)} кг</b>${st.ins?`<span>Напис: «${esc(st.ins)}»</span>`:''}<span>${esc(when())}${dl()?', '+esc($('#adr').value.trim()):''}</span><span>Разом ${N(T)}${G}${dl()?' з доставкою':''}, передоплата 30%: ${N(Math.round(T*.3))}${G}</span>`;$('#o-send').textContent=`Надіслати · ${N(T)}${G}`}
 $('#s-go').addEventListener('click',()=>{
  if(od.open)return;
  const keep=step==2&&sel&&+sel>=+earliest(lead())&&tsel>=0;
@@ -725,7 +725,7 @@ $('#o-send').addEventListener('click',()=>{
  const b1=invalid(nm,'#f-ne',!nm.value.trim()),b2=invalid(ct,'#f-ce',!okC(cv));
  if(b1){nm.focus();return}if(b2){ct.focus();return}
  const c=calc(),n=now(),T=total(),cm=$('#f-m').value.trim(),rf=$('#f-ref').value.trim();no=no?no+1:120+Math.floor(Math.random()*80);
- $('#o-msg').innerHTML=`<p><b>Нова заявка на торт №${no}</b></p><p>${esc(c.f[0])} · ${kgf(c.k)} кг · ${c.t} ${plural(c.t,['ярус','яруси','ярусів'])} · ${st.g} гостей</p><p>Декор: ${c.dec.length?esc(c.dec.map(d=>d[1].toLowerCase()).join(', ')):'без декору'}</p>${st.ins?`<p>Напис: «${esc(st.ins)}»</p>`:''}<p>Видача: <b>${esc(when())}</b>${dl()?'<br>'+esc($('#adr').value.trim()):''}</p><p>Клієнт: <b>${esc(nm.value.trim())}</b>, ${esc(cv)}</p>${rf?`<p>Референс: ${esc(rf)}</p>`:''}${cm?`<p>Коментар: ${esc(cm)}</p>`:''}<p>Сума: <b>${N(T)}${G}</b>, передоплата 30% — ${N(Math.round(T*.3))}${G}</p><span class="tm">${n.getHours()}:${String(n.getMinutes()).padStart(2,'0')}</span>`;
+ $('#o-msg').innerHTML=`<p><b>Нова заявка на торт №${no}</b></p><p>${esc(c.f[0])} · ${kgf(c.k)} кг · ${c.t} ${plural(c.t,['ярус','яруси','ярусів'])} · ${st.g} гостей</p><p>Декор: ${c.dec.length?esc(c.dec.map(d=>d[1].toLowerCase()).join(', ')):'без декору'}</p>${st.ins?`<p>Напис: «${esc(st.ins)}»</p>`:''}<p>Видача: <b>${esc(when())}</b>${dl()?'<br>'+esc($('#adr').value.trim()):''}</p><p>Клієнт: <b>${esc(nm.value.trim())}</b>, ${esc(cv)}</p>${rf?`<p>Референс: ${esc(rf)}</p>`:''}${cm?`<p>Коментар: ${esc(cm)}</p>`:''}<p>Сума: <b>${N(T)}${G}</b>, передоплата 30%: ${N(Math.round(T*.3))}${G}</p><span class="tm">${n.getHours()}:${String(n.getMinutes()).padStart(2,'0')}</span>`;
  const nx=nextOpen(),h=n.getHours();
  $('#o-next-txt').textContent=!nx?(h<19?'Кондитер перевірить заявку протягом години й надішле в Telegram посилання на передоплату 30%.':'Кондитер перевірить заявку сьогодні до 20:00 й надішле в Telegram посилання на передоплату 30%.'):`Зараз кондитерська зачинена. Кондитер відповість у Telegram ${nx} і надішле посилання на передоплату 30%.`;
  show(3);$('#o-ok').focus()});

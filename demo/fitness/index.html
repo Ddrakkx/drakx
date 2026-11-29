@@ -399,7 +399,7 @@ dialog[open]{animation:up .28s var(--e)}
    <button class="b1" type="button" data-open data-pay="first">Записатися на перше</button>
   </div>
   <div>
-   <p class="tl">Усі абонементи діють 30 днів на будь-які напрями. 8&nbsp;тренувань — це 2&nbsp;рази на тиждень, 12&nbsp;— 3&nbsp;рази.</p>
+   <p class="tl">Усі абонементи діють 30 днів на будь-які напрями. 8&nbsp;тренувань вистачає на 2&nbsp;рази на тиждень, 12 на 3&nbsp;рази.</p>
    <div class="tbl" id="tbl"></div>
    <ul class="rules">
     <li>30 днів рахуються від першого тренування, а&nbsp;не від дня оплати.</li>
@@ -599,7 +599,7 @@ $('#dir').onclick=e=>{const b=e.target.closest('[data-go]');if(!b)return;F.t=new
 $('#tbl').innerHTML=['one','a4','a8','a12','unl','mor'].map(k=>{const [n,p,d]=PAY[k];return `<div class="trow"><div><h3>${n}${k=='a8'?'<span class="tag">Радимо для старту</span>':''}</h3><p>${d}</p></div><p class="pv">${fmt(p)}<small>грн</small></p></div>`}).join('');
 /* booking dialog */
 const dlg=$('#bk'),B={k:'',i:0,c:''};let lastOpener=null,openedAt=0,downBg=false,sending=false,skipFocus=false;
-$('#pay').innerHTML=Object.keys(PAY).map(k=>`<option value="${k}">${PAY[k][0]}${PAY[k][1]?' — '+fmt(PAY[k][1])+' грн':''}</option>`).join('');
+$('#pay').innerHTML=Object.keys(PAY).map(k=>`<option value="${k}">${PAY[k][0]}${PAY[k][1]?' · '+fmt(PAY[k][1])+' грн':''}</option>`).join('');
 const vis=c=>(!B.k||c.k==B.k)&&!past(c),okC=c=>vis(c)&&!c.me&&!busy(c),okF=c=>okC(c)&&c.free>0;
 function openBk(o={},opener){now=new Date();lastOpener=opener||null;
  B.k=o.k||'';B.i=o.i??F.day;B.c=o.c||'';
@@ -631,14 +631,14 @@ $('#nm').addEventListener('keydown',e=>{if(e.key=='Enter'){e.preventDefault();$(
 $('#f4').onsubmit=e=>{e.preventDefault();if(sending)return;now=new Date();
  const nm=$('#nm').value.trim(),ph=$('#ph').value.trim(),c=ALL[B.c];
  const en=nm?'':'Вкажіть імʼя.',ep=phOk(ph)?'':PHE,es=c?'':'Оберіть час тренування в кроці 3.';
- errs(en,ep,es);if(en){$('#nm').focus();return}if(ep){$('#ph').focus();return}if(es){($('#s3 button:not([disabled])')||$('#s2 button:not([disabled])')).focus();return}
+ errs(en,ep,es);if(en){$('#nm').focus();return}if(ep){$('#ph').focus();return}if(es){($('#s3 button:not([disabled])')||$('#s2 button:not([disabled])')||$('#s1 button')||dlg).focus();return}
  if(past(c)){B.c='';s2();s3();errs('','','Це тренування вже почалося. Оберіть інший час.');return}
  if(c.me){errs('','','Ви вже записані на це тренування.');return}
  const bz=busy(c);if(bz){errs('','',`У цей час ви вже записані на ${bz.nm}.`);return}
  sending=true;$('#go').disabled=true;
  me={nm,ph:phFmt(ph)};const pay=$('#pay').value;
  if(c.free>0){c.free--;c.me=1}else c.me=2;
- if(c.me==1){const o=$('#pay option[value=first]');o.disabled=true;o.textContent='Перше тренування — вже використано';if($('#pay').value=='first')$('#pay').value='one'}
+ if(c.me==1){const o=$('#pay option[value=first]');o.disabled=true;o.textContent='Перше тренування: вже використано';if($('#pay').value=='first')$('#pay').value='one'}
  render();done(c,pay)};
 function msg(c,pay){const p=PAY[pay||'one'];return `<b>${c.me==2?'Список очікування':'Новий запис'}: ${c.nm}</b><br>${when(c)}, ${c.dur} хв · ${c.tr}<br>${esc(me.nm)}, ${me.ph}<br>${p[0]}${p[1]?', '+fmt(p[1])+' грн':''}${c.me==1?`<br>Вільних місць: ${c.free} з ${c.cap}`:''}`}
 function done(c,pay){const wl=c.me==2,dl=new Date(c.at-3*36e5),late=dl<now,ra=new Date(days[c.i].d);ra.setDate(ra.getDate()-1);ra.setHours(20,0,0,0);
