@@ -525,7 +525,7 @@ dialog::backdrop{background:rgba(23,37,27,.5)}
       </ul>
       <p class="own-p">Сайт із замовленням і ботом, як цей: <b>11&nbsp;000–17&nbsp;000&nbsp;грн</b>. Простіше, сторінка й бот для замовлень: від 6&nbsp;000&nbsp;грн.</p>
       <p class="own-p">Без передоплати: спершу безкоштовний прототип під вашу назву, часто того ж дня.</p>
-      <a class="btn pri" data-me href="https://t.me/ddrakx" target="_blank" rel="noopener">Хочу такий сайт</a>
+      <a class="btn pri" data-me href="https://t.me/ZentraUa_bot?start=demo_flowers" target="_blank" rel="noopener">Хочу такий сайт</a>
     </div>
     <div class="tg" role="img" aria-label="Приклад повідомлення бота: нове замовлення, троянда M, 15 штук, 1 480 гривень, доставка завтра з 12:00, отримувачка Олена">
       <div class="tg-h"><i>с</i><div><b>Стебло · замовлення</b><small>бот</small></div></div>
@@ -572,7 +572,7 @@ dialog::backdrop{background:rgba(23,37,27,.5)}
   <h2 id="tgNT">Тут буде ваш Telegram</h2>
   <p id="tgNP"></p>
   <div class="btns">
-    <a class="btn pri sm" data-me href="https://t.me/ddrakx" target="_blank" rel="noopener">Хочу такий сайт</a>
+    <a class="btn pri sm" data-me href="https://t.me/ZentraUa_bot?start=demo_flowers" target="_blank" rel="noopener">Хочу такий сайт</a>
     <button class="btn sec sm" type="button" data-close>Закрити</button>
   </div>
 </dialog>
@@ -853,7 +853,7 @@ $$('dialog').forEach(function(d){var down=null;
   d.addEventListener('pointerdown',function(e){down=e.target});
   d.addEventListener('click',function(e){if(Date.now()-opened<500)return;if(e.target.closest('[data-close]'))return d.close();
     var r=d.getBoundingClientRect();if(down===d&&e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))d.close()})});
-var ME='https://t.me/ddrakx?text='+encodeURIComponent('Привіт! Бачив демо «Стебло». Хочу такий сайт для свого бізнесу: …');
+var ME='https://t.me/ZentraUa_bot?start=demo_flowers';
 $$('[data-me]').forEach(function(a){a.href=ME});
 
 icons();update(1);live();refresh();

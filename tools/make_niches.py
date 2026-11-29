@@ -148,6 +148,9 @@ for n, (title, who) in META.items():
     s = meta(s, 'name', 'twitter:description', ogd)
     s = meta(s, 'name', 'twitter:image', img)
     s = re.sub(r'(<link rel="canonical" href=")[^"]*(")', rf'\g<1>{url}\g<2>', s, count=1)
+    # кнопки звʼязку: мітка сторінки в посиланні на бота заявок (без JS теж видно, з якої ніші заявка)
+    assert s.count('?start=auto_') == 5
+    s = s.replace('?start=auto_', f'?start={n}_')
     # без JS теж видно свою нішу: заголовок і надзаголовок вписуємо прямо в розмітку
     s = re.sub(r'(<p class="eyebrow" id="kicker">)[^<]*(</p>)', lambda m: m[1] + k + m[2], s, count=1)
     s = re.sub(r'(<h1 id="h1">).*?(</h1>)', lambda m: m[1] + h1 + m[2], s, count=1)
@@ -194,6 +197,9 @@ s = meta(s, 'name', 'twitter:title', pro_h1)
 s = meta(s, 'name', 'twitter:description', pro_ogd)
 s = meta(s, 'name', 'twitter:image', pro_img)
 s = re.sub(r'(<link rel="canonical" href=")[^"]*(")', rf'\g<1>{pro_url}\g<2>', s, count=1)
+# «pro» у мітці вмикає в боті відповідь від «ми»
+assert s.count('?start=auto_') == 5
+s = s.replace('?start=auto_', '?start=pro_auto_')
 s = s.replace('"name":"Zentra"', '"name":"Zentra Studio"', 1)
 s = s.replace('aria-label="Zentra, на початок"', 'aria-label="Zentra Studio, на початок"', 1)
 s = s.replace('class="prices" id="prices-grid"', 'class="prices pro" id="prices-grid"', 1)
