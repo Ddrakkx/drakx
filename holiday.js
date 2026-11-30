@@ -1,13 +1,13 @@
 /* Святкове оформлення Zentra.
    Вмикається саме в межах дат нижче і саме вимикається, прибирати вручну не треба.
-   Перегляд поза датами: ?xmas=1 сніжний день, ?xmas=2 зимова ніч, ?xmas=3 різдвяний вечір, ?xmas=0 вимкнути. */
+   Перегляд поза датами: ?xmas=1 сніжний день, ?xmas=4 день із зеленим, ?xmas=2 зимова ніч, ?xmas=3 різдвяний вечір, ?xmas=0 вимкнути. */
 (()=>{
 'use strict';
 const FROM=new Date(2026,11,1);   // з 1 грудня
 const TO=new Date(2027,0,8);      // до 7 січня включно
 const NICK=new Date(2026,11,7);   // до 6 грудня включно підпис «від Миколая»
 const NY=new Date(2027,0,1);      // до цієї миті йде відлік
-const STYLE=1;                    // настрій для відвідувачів: 1 сніжний день, 2 зимова ніч, 3 різдвяний вечір
+const STYLE=1;                    // настрій для відвідувачів: 1 сніжний день, 4 день із зеленим, 2 зимова ніч, 3 різдвяний вечір
 const OFFER=null;                 // окрема святкова знижка, наприклад {pct:10,until:'7 січня'}; null = без неї
 const LOGO='';                    // святковий логотип: шлях до файла, наприклад '/img/logo-xmas.svg'; '' = звичайний
 const LOGO_H=24;                  // висота святкового логотипа в шапці, px
@@ -15,19 +15,21 @@ const LOGO_H=24;                  // висота святкового лого�
 const q=/[?&]xmas=(\d)/.exec(location.search);
 const now=new Date();
 const v=q?+q[1]:(now>=FROM&&now<TO?STYLE:0);
-if(!v||v>3)return;
+if(!v||v>4)return;
+const base=v===4?1:v;             // 4 = той самий день, лише з зеленим замість частини червоного
 
 const root=document.documentElement;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hero=document.querySelector('.hero');
 const $=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html)e.innerHTML=html;return e};
-root.classList.add('xm','xm'+v);
+root.classList.add('xm','xm'+base);
+if(v===4)root.classList.add('xm4');
 
 const FLAKE='M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M12 6 9.8 4M12 6l2.2-2M12 18l-2.2 2M12 18l2.2 2';
 const css=document.createElement('style');
 css.textContent=`
 html.xm{--xm-wire:#7c8494;
---xm-cap:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 24' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M6 12C6 5 14 3 24 4C40 0 70 1 96 3C130 0 170 0 204 3C232 1 262 0 278 4C288 3 294 6 294 12C294 17 288 18 282 17C276 16 272 22 266 21C260 20 262 15 252 15C236 15 228 19 212 18C204 17.5 204 24 196 23.5C189 23 192 17 180 16.5C160 16 140 19 118 18C108 17.5 110 21.5 102 21C95 20.5 98 16.5 86 16C66 15.5 52 19 36 18C28 17.5 28 22 21 21.5C12 21 6 18 6 12Z'/%3E%3C/svg%3E");
+--xm-cap:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 24' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='.35' stop-color='%23fff'/%3E%3Cstop offset='1' stop-color='%23d3e1f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M6 12C6 5 14 3 24 4C40 0 70 1 96 3C130 0 170 0 204 3C232 1 262 0 278 4C288 3 294 6 294 12C294 17 288 18 282 17C276 16 272 22 266 21C260 20 262 15 252 15C236 15 228 19 212 18C204 17.5 204 24 196 23.5C189 23 192 17 180 16.5C160 16 140 19 118 18C108 17.5 110 21.5 102 21C95 20.5 98 16.5 86 16C66 15.5 52 19 36 18C28 17.5 28 22 21 21.5C12 21 6 18 6 12Z'/%3E%3C/svg%3E");
 --xm-flake:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='${FLAKE}'/%3E%3C/svg%3E")}
 html.xm1{--bg:#dbe8f6;--xm-acc:#b3162b;--xm-btn:#c21a2e;--xm-btn2:#d32a3e;--xm-btnc:#fff;--xm-sh:170,20,40;
 --xm-sky:linear-gradient(180deg,#cbe1f6 0%,#e0edf9 58%,#f1f7fd 100%);--xm-h1:#bcd6ee;--xm-h2:#fff;--xm-far:#8db3b6;--xm-pine:#1f6b4f;--xm-snow:#fff;--xm-trunk:#6b4a32;--xm-house:#8a5a3c;
@@ -41,6 +43,8 @@ html.xm3{--bg:#f1e7d6;--xm-acc:#0f5a41;--xm-btn:#b3162b;--xm-btn2:#c9263b;--xm-b
 --xm-sky:linear-gradient(180deg,#0a2f22 0%,#12493a 60%,#1c6149 100%);--xm-h1:#226f53;--xm-h2:#fffaf0;--xm-far:#0d3a2a;--xm-pine:#0a3323;--xm-snow:#fffaf0;--xm-trunk:#3b2a1c;--xm-house:#5b3a26;
 --xm-kick:#f5cf6b;--xm-chipbg:rgba(255,255,255,.12);--xm-chipc:#fff;--xm-chipln:rgba(245,207,107,.45);
 --xm-band:linear-gradient(135deg,#14523a,#0a2f22);--xm-go:#f5cf6b;--xm-goc:#1a1405;--xm-fh:#e6dcc8}
+html.xm4{--xm-acc:#0f5a41;--xm-pine:#14573d;--xm-band:linear-gradient(135deg,#17603f,#0a3a27);--xm-go:#c21a2e;--xm-goc:#fff}
+html.xm4 .xm-band-in{box-shadow:0 24px 50px -28px rgba(10,58,39,.6)}
 
 html.xm .pill.dark{color:var(--xm-btnc);--sh:var(--xm-sh);background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,.05) 46%,rgba(255,255,255,0) 54%,rgba(255,255,255,.1)),var(--xm-btn)}
 html.xm .pill.dark:hover{background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,.07) 46%,rgba(255,255,255,0) 54%,rgba(255,255,255,.12)),var(--xm-btn2)}
@@ -58,6 +62,8 @@ html.xm1 .xm-sky{background:radial-gradient(38% 34% at 84% 12%,rgba(255,255,255,
 .xm-scene{position:absolute;left:0;right:0;bottom:-1px;height:max(150px,18.06vw);z-index:-1;pointer-events:none}
 .xm-scene svg,.xm-foot svg{display:block;width:100%;height:100%}
 .xm-scene svg{overflow:visible}
+.xm-scene .xm-l{transition:transform 1.1s var(--soft)}
+.xm-l1{transform:translateX(calc(var(--mx,0)*10px))}.xm-l2{transform:translateX(calc(var(--mx,0)*22px))}.xm-l3{transform:translateX(calc(var(--mx,0)*38px))}
 .xm-scene .h1{fill:var(--xm-h1)}.xm-scene .h2{fill:var(--xm-h2)}.xm-scene .h3{fill:var(--bg)}
 .xm-pn{fill:var(--xm-pine)}.xm-sn{fill:var(--xm-snow)}.xm-tk{fill:var(--xm-trunk)}
 .xm-far .xm-pn{fill:var(--xm-far)}.xm-far .xm-sn{fill:var(--xm-h2);opacity:.75}.xm-far .xm-tk{fill:var(--xm-far)}
@@ -84,7 +90,9 @@ html.xm .nav::after{content:'';position:absolute;left:22px;right:22px;top:-9px;h
 .xm-logo{display:block;width:auto;height:${LOGO_H}px}
 
 html.xm :is(.plan,.flow,.term,.xm-band-in){position:relative}
-html.xm :is(.plan,.flow,.term,.xm-band-in)::before{content:'';position:absolute;left:18px;right:18px;top:-14px;height:30px;pointer-events:none;background:var(--xm-cap) center/100% 100% no-repeat;filter:drop-shadow(0 2px 1.5px rgba(40,80,130,.3))}
+html.xm :is(.plan,.flow,.term,.xm-band-in)::before{content:'';position:absolute;left:18px;right:18px;top:-14px;height:30px;pointer-events:none;background:var(--xm-cap) center/100% 100% no-repeat;filter:drop-shadow(0 2px 1.5px rgba(40,80,130,.3));transform-origin:50% 90%}
+html.xm .xm-shed::before{animation:xm-shed 5.5s var(--soft) both}
+@keyframes xm-shed{7%{transform:translateY(-4px) rotate(-1.6deg)}14%{transform:translateY(0) rotate(1.1deg)}24%,52%{transform:translateY(7px) scale(.94,.24);opacity:.45}100%{transform:none;opacity:1}}
 html.xm .head::before{content:'';flex:none;width:26px;height:26px;background:var(--xm-acc);-webkit-mask:var(--xm-flake) center/contain no-repeat;mask:var(--xm-flake) center/contain no-repeat}
 
 .xm-band{padding:clamp(80px,10vw,128px) 0 0}
@@ -114,7 +122,7 @@ html.xm .head::before{content:'';flex:none;width:26px;height:26px;background:var
 .xm-foot .f1{fill:var(--xm-fh)}.xm-foot .f2{fill:#fff}
 html.xm footer{background:#fff}
 
-.xm-sw{position:fixed;left:12px;bottom:12px;z-index:70;display:flex;gap:4px;padding:5px;border-radius:14px;background:#0b0b0b;color:#fff;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.xm-sw{position:fixed;left:12px;bottom:12px;z-index:70;display:flex;flex-wrap:wrap;max-width:calc(100vw - 24px);gap:4px;padding:5px;border-radius:14px;background:#0b0b0b;color:#fff;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .xm-sw a{padding:6px 10px;border-radius:10px;color:inherit;opacity:.65;white-space:nowrap}
 .xm-sw a[aria-current]{background:#fff;color:#0b0b0b;opacity:1}
 @media (max-width:760px){
@@ -122,12 +130,12 @@ html.xm footer{background:#fff}
   .xm-cd div{flex:1;min-width:0}
 }
 @media (max-width:700px){.xm-chip{font-size:14px}.xm-sw{bottom:78px}.xm-moon{top:76px}}
-@media (prefers-reduced-motion: reduce){.xm-chip,.xm-gar .b,.xm-lt{animation:none}}
+@media (prefers-reduced-motion: reduce){.xm-chip,.xm-gar .b,.xm-lt,.xm-shed::before{animation:none}.xm-scene .xm-l{transform:none}}
 `;
 document.head.appendChild(css);
 
 const meta=document.querySelector('meta[name="theme-color"]');
-if(meta)meta.content=['#cbe1f6','#070d26','#0a2f22'][v-1];
+if(meta)meta.content=['#cbe1f6','#070d26','#0a2f22'][base-1];
 
 /* посилання на бота з міткою свята; мітку сторінки вже проставив основний скрипт */
 const cta=document.getElementById('cta');
@@ -170,7 +178,8 @@ const pine=(x,y,s,cls,deco)=>{
   return `<g class="${cls}" transform="translate(${x} ${y.toFixed(1)}) scale(${s})"><rect class="xm-tk" x="-3" y="-8" width="6" height="10"/>${o}</g>`;
 };
 const house=(x,y,s)=>`<g transform="translate(${x} ${y.toFixed(1)}) scale(${s})"><rect class="xm-hs" x="9" y="-43" width="7" height="14"/><rect class="xm-sn" x="7.500" y="-45.500" width="10" height="4" rx="2"/><rect class="xm-hs" x="-20" y="-24" width="40" height="26"/><path class="xm-dr" d="M-28-20h56l-4 4h-48z"/><path class="xm-sn" d="M-29-20 0-45 29-20z"/><rect class="xm-wn" x="-14" y="-15" width="10" height="10" rx="1.500"/><rect class="xm-dr" x="4" y="-15" width="9" height="17" rx="1"/></g>`;
-const area=(f,H)=>{let d='M0 '+H;for(let x=0;x<=1440;x+=16)d+=`L${x} ${f(x).toFixed(1)}`;return d+`L1440 ${H}Z`};
+/* пагорби трохи ширші за кадр, щоб при русі мишкою не з'являлися краї */
+const area=(f,H)=>{let d='M-96 '+H;for(let x=-96;x<=1536;x+=16)d+=`L${x} ${f(x).toFixed(1)}`;return d+`L1536 ${H}Z`};
 const hb=x=>138+22*Math.sin(x/210+.6)+8*Math.sin(x/77);
 const hm=x=>186+16*Math.sin(x/260+2.1)+6*Math.sin(x/95+1);
 const hf=x=>230+11*Math.sin(x/300+4)+4*Math.sin(x/120);
@@ -180,17 +189,22 @@ const trees=(list,f,cls)=>list.map(([x,s])=>pine(x,f(x)+2,s,cls)).join('');
 
 if(hero){
   const sky=$('div','xm-sky');sky.setAttribute('aria-hidden','true');
-  if(v>1){
+  if(base>1){
     const st=[];
     for(let i=0;i<46;i++)st.push(`radial-gradient(circle ${i%3?1.1:1.7}px at ${(Math.random()*100).toFixed(1)}% ${(Math.random()*60).toFixed(1)}%,${v===3?'#f7d77e':'#fff'} 0 60%,transparent 100%)`);
     if(v===3)st.push('radial-gradient(60% 46% at 50% 0,rgba(255,214,120,.2),transparent 70%)');
     sky.style.backgroundImage=st.join(',');
     if(v===2)sky.appendChild($('div','xm-moon'));
   }
-  const sc=$('div','xm-scene',`<svg viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path class="h1" d="${area(hb,260)}"/>${trees([[90,.62],[150,.5],[330,.7],[395,.55],[640,.6],[1010,.7],[1075,.52],[1290,.66],[1350,.5]],hb,'xm-far')}<path class="h2" d="${area(hm,260)}"/>${house(585,hm(585)+3,1.25)}${trees([[40,1.25],[205,1],[262,1.35],[470,.95],[760,1.05],[1150,1.2],[1215,.95],[1395,1.3]],hm,'')}${pine(900,hm(900)+3,1.9,'',true)}${[[196,3.8],[56,6.2],[1242,3.6],[1386,6.4]].map(([x,k])=>pine(x,hf(x)+8,k,'')).join('')}<path class="h3" d="${area(hf,260)}"/></svg>`);
+  const sc=$('div','xm-scene',`<svg viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g class="xm-l xm-l1"><path class="h1" d="${area(hb,260)}"/>${trees([[90,.62],[150,.5],[330,.7],[395,.55],[640,.6],[1010,.7],[1075,.52],[1290,.66],[1350,.5]],hb,'xm-far')}</g><g class="xm-l xm-l2"><path class="h2" d="${area(hm,260)}"/>${house(585,hm(585)+3,1.25)}${trees([[40,1.25],[205,1],[262,1.35],[470,.95],[760,1.05],[1150,1.2],[1215,.95],[1395,1.3]],hm,'')}${pine(900,hm(900)+3,1.9,'',true)}</g><g class="xm-l xm-l3">${[[196,3.8],[56,6.2],[1242,3.6],[1386,6.4]].map(([x,k])=>pine(x,hf(x)+8,k,'')).join('')}<path class="h3" d="${area(hf,260)}"/></g></svg>`);
   const grid=hero.querySelector('.grid');
   hero.insertBefore(sc,grid?grid.nextSibling:hero.firstChild);
   hero.insertBefore(sky,sc);
+  /* пейзаж живий: ближні пагорби й ялинки рухаються за мишкою сильніше, дальні слабше */
+  if(!reduce){
+    hero.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')sc.style.setProperty('--mx',(.5-e.clientX/innerWidth).toFixed(3))});
+    hero.addEventListener('pointerleave',()=>sc.style.setProperty('--mx','0'));
+  }
 
   /* плашка з подарунком у першому екрані */
   const copy=hero.querySelector('.copy');
@@ -205,33 +219,68 @@ if(hero){
   }
 }
 
-/* сніг на всю сторінку */
-(()=>{
+/* сніг на всю сторінку: справжні шестипроменеві сніжинки, курсор їх розганяє;
+   сюди ж падають грудочки снігу, струшені з карток */
+const snow=(()=>{
   const c=$('canvas','xm-snow');c.setAttribute('aria-hidden','true');document.body.appendChild(c);
-  const g=c.getContext('2d');let w=0,h=0,d=1,fl=[],raf=0,last=0;
-  const sp=$('canvas');sp.width=sp.height=48;
-  const sg=sp.getContext('2d'),gr=sg.createRadialGradient(24,24,0,24,24,24);
-  [[0,'#fff'],[.4,'#fff'],[.56,'rgba(240,246,253,.9)'],[.7,'rgba(140,172,216,.2)'],[1,'rgba(140,172,216,0)']].forEach(([o,k])=>gr.addColorStop(o,k));
-  sg.fillStyle=gr;sg.fillRect(0,0,48,48);
-  const mk=top=>{const r=1.1+Math.random()*2.4;return{x:Math.random()*w,y:top?-8:Math.random()*h,r,v:12+r*11,p:Math.random()*6.28,a:.6+Math.random()*.4}};
+  const g=c.getContext('2d');let w=0,h=0,d=1,fl=[],bits=[],raf=0,last=0,px=-1e4,py=-1e4;
+  /* три види сніжинок, малюємо один раз; синюватий контур, щоб їх було видно і на білому */
+  const S=64,R=S/2-6;
+  const sprite=k=>{
+    const s=$('canvas');s.width=s.height=S;
+    const x=s.getContext('2d');x.translate(S/2,S/2);
+    x.lineCap=x.lineJoin='round';x.strokeStyle='#fff';x.lineWidth=k===2?5.4:4.6;
+    x.shadowColor='rgba(45,85,145,.75)';x.shadowBlur=4;
+    const br=(at,len)=>{x.moveTo(0,-at);x.lineTo(-len,-at-len);x.moveTo(0,-at);x.lineTo(len,-at-len)};
+    x.beginPath();
+    for(let i=0;i<6;i++){
+      x.moveTo(0,0);x.lineTo(0,-R);
+      if(k===0)br(R*.5,R*.3);
+      else if(k===1){br(R*.32,R*.2);br(R*.64,R*.19)}
+      else{x.moveTo(-R*.26,-R*.66);x.lineTo(0,-R*.4);x.lineTo(R*.26,-R*.66)}
+      x.rotate(Math.PI/3);
+    }
+    x.stroke();
+    return s;
+  };
+  const sp=[sprite(0),sprite(1),sprite(2)];
+  const mk=top=>{const s=11+Math.random()**1.6*15;return{x:Math.random()*w,y:top?-s:Math.random()*h,s,v:14+s*2.2,p:Math.random()*6.28,r:Math.random()*6.28,vr:(Math.random()-.5)*1.1,k:Math.random()*3|0,a:.55+Math.random()*.4,vx:0,vy:0}};
   const draw=()=>{
     g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);
     for(const f of fl){
-      const k=f.r*2.4;
-      g.globalAlpha=f.a;g.drawImage(sp,f.x+Math.sin(f.p)*8-k,f.y-k,k*2,k*2);
+      const cs=Math.cos(f.r)*d,sn=Math.sin(f.r)*d;
+      g.globalAlpha=f.a;g.setTransform(cs,sn,-sn,cs,(f.x+Math.sin(f.p)*10)*d,f.y*d);
+      g.drawImage(sp[f.k],-f.s/2,-f.s/2,f.s,f.s);
     }
+    if(bits.length){
+      g.setTransform(d,0,0,d,0,0);g.fillStyle='#fff';g.strokeStyle='rgba(60,100,160,.4)';g.lineWidth=.8;
+      for(const b of bits){g.globalAlpha=Math.max(0,b.a);g.beginPath();g.arc(b.x,b.y,b.r,0,6.283);g.fill();g.stroke()}
+    }
+    g.globalAlpha=1;
   };
   const size=()=>{
     d=Math.min(2,devicePixelRatio||1);w=c.clientWidth;h=c.clientHeight;
     c.width=Math.round(w*d);c.height=Math.round(h*d);
-    const n=Math.round(Math.min(120,Math.max(28,w*h/9000)));
+    const n=Math.round(Math.min(60,Math.max(16,w*h/20000)));
     while(fl.length<n)fl.push(mk(false));fl.length=n;draw();
   };
   const tick=t=>{
     raf=requestAnimationFrame(tick);
     if(t-last<33)return;
     const dt=Math.min(.1,(t-last)/1000);last=t;
-    for(const f of fl){f.y+=f.v*dt;f.p+=dt*(.4+f.r*.2);if(f.y>h+8)Object.assign(f,mk(true))}
+    const damp=Math.exp(-2.4*dt);
+    for(const f of fl){
+      const dx=f.x-px,dy=f.y-py,q=dx*dx+dy*dy;
+      if(q<16900&&q>1){const m=Math.sqrt(q),k=(1-m/130)*1500*dt/m;f.vx+=dx*k;f.vy+=dy*k}
+      f.vx*=damp;f.vy*=damp;
+      f.x+=f.vx*dt;f.y+=(f.v+f.vy)*dt;f.p+=dt*(.3+f.s*.03);f.r+=f.vr*dt;
+      if(f.y>h+f.s||f.y<-80||f.x<-80||f.x>w+80)Object.assign(f,mk(true));
+    }
+    if(bits.length){
+      const air=Math.exp(-1.4*dt);
+      for(const b of bits){b.vy+=540*dt;b.vx*=air;b.x+=b.vx*dt;b.y+=b.vy*dt;b.a-=dt*.3}
+      bits=bits.filter(b=>b.y<h+10&&b.a>0);
+    }
     draw();
   };
   const run=()=>{
@@ -242,7 +291,20 @@ if(hero){
   size();
   new ResizeObserver(size).observe(c);
   document.addEventListener('visibilitychange',run);
+  addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY},{passive:true});
+  const away=()=>{px=py=-1e4};
+  addEventListener('mouseout',e=>{if(!e.relatedTarget)away()});
+  addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')away()});
+  addEventListener('pointercancel',away);
   run();
+  return{
+    /* грудочки снігу злітають з верхнього краю картки і падають */
+    burst(x0,x1,y){
+      if(reduce)return;
+      for(let i=0;i<34;i++)bits.push({x:x0+Math.random()*(x1-x0),y:y+Math.random()*10,vx:(Math.random()-.5)*120,vy:-30-Math.random()*160,r:1+Math.random()*2.4,a:1});
+      if(bits.length>400)bits.splice(0,bits.length-400);
+    }
+  };
 })();
 
 /* шапка: гірлянда висить знизу і їде разом із нею; за бажання святковий логотип */
@@ -309,10 +371,22 @@ if(footer){
   footer.before(ft);
 }
 
+/* сніг на картках: навести мишку або торкнутися, і він осипається, а за кілька секунд нападає знову */
+document.querySelectorAll('.plan,.flow,.term,.xm-band-in').forEach(el=>{
+  let t0=-1e5;
+  const shed=()=>{
+    const t=performance.now();if(t-t0<5600)return;t0=t;
+    el.classList.remove('xm-shed');void el.offsetWidth;el.classList.add('xm-shed');
+    const r=el.getBoundingClientRect();snow.burst(r.left+26,r.right-26,r.top-8);
+  };
+  el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')shed()});
+  el.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')shed()});
+});
+
 /* перемикач настроїв: лише на локальному перегляді */
 if(q&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){
   const sw=$('nav','xm-sw');sw.setAttribute('aria-label','Варіанти оформлення');
-  [['1','День'],['2','Ніч'],['3','Вечір'],['0','Без свята']].forEach(([n,t])=>{
+  [['1','День'],['4','День + зелений'],['2','Ніч'],['3','Вечір'],['0','Без свята']].forEach(([n,t])=>{
     const a=$('a');a.textContent=t;a.href=location.pathname+'?xmas='+n;
     if(+n===v)a.setAttribute('aria-current','true');sw.appendChild(a);
   });
