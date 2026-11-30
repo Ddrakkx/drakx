@@ -102,9 +102,7 @@ html.xm .head::before{content:'';flex:none;width:26px;height:26px;background:var
 .xm-band-c p{margin-top:10px;font-size:clamp(16px,1.4vw,19px);line-height:1.45;opacity:.92;max-width:46ch;text-wrap:pretty}
 .xm-band-c .pill{margin-top:20px;background:var(--xm-go);color:var(--xm-goc);font-weight:600}
 
-.xm-old{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:4px;font-size:.56em;font-weight:500;letter-spacing:-.01em;color:var(--muted)}
-.xm-old s{text-decoration-color:var(--xm-btn);text-decoration-thickness:2px}
-.xm-new{display:block;color:var(--xm-acc)}
+.xm-pct{display:flex;margin-bottom:6px}
 .xm-tag{padding:4px 9px;border-radius:99px;background:var(--xm-btn);color:var(--xm-btnc);font-size:12px;font-style:normal;font-weight:600;letter-spacing:0;line-height:1.2;white-space:nowrap}
 
 .xm-foot{margin-top:clamp(56px,8vw,96px);pointer-events:none}
@@ -131,20 +129,15 @@ const who=now<NICK?'Подарунок від Миколая':'Новорічн�
 const first=document.getElementById('first');
 const hasFirst=!!(first&&!first.hidden);
 
-/* ціни: справжня ціна закреслена, нижче та сама мінус знижка.
+/* ціни лишаються звичайними, над кожною позначка про знижку.
+   Без закреслення: у тесті закреслена ціна виглядала як маркетинговий прийом.
    Лише там, де знижка справді діє: 20% першому клієнтові в ніші або OFFER */
 const pct=OFFER?OFFER.pct:hasFirst?20:0;
 if(pct){
-  /* у HTML тисячі розділені &nbsp; (U+00A0), тому ловимо будь-який пробіл */
-  const nb=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
-  const cut=t=>t.replace(/\d{1,3}(?:[\s  ]\d{3})*/g,m=>nb(Math.round(+m.replace(/\D/g,'')*(100-pct)/10000)*100));
   const tag=OFFER?`−${pct}% до ${OFFER.until}`:`−${pct}% першому клієнтові`;
   document.querySelectorAll('#prices .cost').forEach(el=>{
-    const old=el.textContent.trim();
-    el.innerHTML=`<span class="xm-old"><s>${old}</s><em class="xm-tag">${tag}</em></span><span class="xm-new">${cut(old)}</span>`;
+    el.insertAdjacentHTML('afterbegin',`<span class="xm-pct"><em class="xm-tag">${tag}</em></span>`);
   });
-  /* «на 1 500–2 500 грн дешевше, ніж окремо» теж рахуємо від нових цін */
-  document.querySelectorAll('#prices .sets .was').forEach(el=>{el.textContent=cut(el.textContent)});
 }
 const SNOWFLAKE=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="${FLAKE}"/></svg>`;
 
