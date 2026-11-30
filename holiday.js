@@ -145,8 +145,9 @@ const hasFirst=!!(first&&!first.hidden);
    Лише там, де знижка справді діє: 20% першому клієнтові в ніші або OFFER */
 const pct=OFFER?OFFER.pct:hasFirst?20:0;
 if(pct){
-  const nb=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
-  const cut=t=>t.replace(/\d{1,3}(?:[  ]\d{3})*/g,m=>nb(Math.round(+m.replace(/\D/g,'')*(100-pct)/10000)*100));
+  /* у HTML тисячі розділені &nbsp; (U+00A0), тому ловимо будь-який пробіл */
+  const nb=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+  const cut=t=>t.replace(/\d{1,3}(?:[\s  ]\d{3})*/g,m=>nb(Math.round(+m.replace(/\D/g,'')*(100-pct)/10000)*100));
   const tag=OFFER?`−${pct}% до ${OFFER.until}`:`−${pct}% першому клієнтові`;
   document.querySelectorAll('#prices .cost').forEach(el=>{
     const old=el.textContent.trim();
