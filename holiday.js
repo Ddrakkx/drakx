@@ -103,6 +103,11 @@ html.xm .head::before{content:'';flex:none;width:26px;height:26px;background:var
 .xm-band-c .pill{margin-top:20px;background:var(--xm-go);color:var(--xm-goc);font-weight:600}
 .xm-band.ny .xm-band-in{grid-template-columns:1fr;text-align:center;justify-items:center}
 
+.xm-old{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:4px;font-size:.56em;font-weight:500;letter-spacing:-.01em;color:var(--muted)}
+.xm-old s{text-decoration-color:var(--xm-btn);text-decoration-thickness:2px}
+.xm-new{display:block;color:var(--xm-acc)}
+.xm-tag{padding:4px 9px;border-radius:99px;background:var(--xm-btn);color:var(--xm-btnc);font-size:12px;font-style:normal;font-weight:600;letter-spacing:0;line-height:1.2;white-space:nowrap}
+
 .xm-foot{margin-top:clamp(56px,8vw,96px);pointer-events:none}
 .xm-foot p{text-align:center;padding:0 16px 14px;font-size:clamp(20px,2.4vw,28px);font-weight:600;letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
 .xm-foot div{height:max(96px,11.8vw)}
@@ -130,6 +135,21 @@ const bot=cta?cta.href.replace(/_hero\b/,'_xmas'):'https://t.me/ZentraUa_bot?sta
 const who=now<NICK?'Подарунок від Миколая':'Новорічний подарунок';
 const first=document.getElementById('first');
 const hasFirst=!!(first&&!first.hidden);
+
+/* ціни: справжня ціна закреслена, нижче та сама мінус знижка.
+   Лише там, де знижка справді діє: 20% першому клієнтові в ніші або OFFER */
+const pct=OFFER?OFFER.pct:hasFirst?20:0;
+if(pct){
+  const nb=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+  const cut=t=>t.replace(/\d{1,3}(?:[  ]\d{3})*/g,m=>nb(Math.round(+m.replace(/\D/g,'')*(100-pct)/10000)*100));
+  const tag=OFFER?`−${pct}% до ${OFFER.until}`:`−${pct}% першому клієнтові`;
+  document.querySelectorAll('#prices .cost').forEach(el=>{
+    const old=el.textContent.trim();
+    el.innerHTML=`<span class="xm-old"><s>${old}</s><em class="xm-tag">${tag}</em></span><span class="xm-new">${cut(old)}</span>`;
+  });
+  /* «на 1 500–2 500 грн дешевше, ніж окремо» теж рахуємо від нових цін */
+  document.querySelectorAll('#prices .sets .was').forEach(el=>{el.textContent=cut(el.textContent)});
+}
 const SNOWFLAKE=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="${FLAKE}"/></svg>`;
 
 /* зимовий пейзаж: пагорби, ялинки, хатинка */
