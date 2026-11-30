@@ -6,7 +6,7 @@
 const FROM=new Date(2026,10,30);  // з 30 листопада
 const TO=new Date(2027,0,8);      // до 7 січня включно
 const NICK=new Date(2026,11,7);   // до 6 грудня включно підпис «від Миколая»
-const NY=new Date(2027,0,1);      // до цієї миті йде відлік
+const NY=new Date(2027,0,1);      // з цієї миті блок перед цінами вітає з Новим роком
 const STYLE=3;                    // настрій для відвідувачів: 3 різдвяний вечір, 1 сніжний день, 4 день із зеленим, 2 зимова ніч
 const OFFER=null;                 // окрема святкова знижка, наприклад {pct:10,until:'7 січня'}; null = без неї
 const LOGO='';                    // святковий логотип: шлях до файла, наприклад '/img/logo-xmas.svg'; '' = звичайний
@@ -96,17 +96,11 @@ html.xm :is(.plan,.flow,.term,.xm-band-in){position:relative}
 html.xm .head::before{content:'';flex:none;width:26px;height:26px;background:var(--xm-acc);-webkit-mask:var(--xm-flake) center/contain no-repeat;mask:var(--xm-flake) center/contain no-repeat}
 
 .xm-band{padding:clamp(80px,10vw,128px) 0 0}
-.xm-band-in{isolation:isolate;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:clamp(24px,4.4vw,60px);padding:clamp(28px,4.4vw,52px);border-radius:var(--r);background:var(--xm-band);color:#fff;box-shadow:0 24px 50px -28px rgba(var(--xm-sh),.55)}
+.xm-band-in{isolation:isolate;display:grid;justify-items:center;text-align:center;padding:clamp(28px,4.4vw,52px);border-radius:var(--r);background:var(--xm-band);color:#fff;box-shadow:0 24px 50px -28px rgba(var(--xm-sh),.55)}
 .xm-band-bg{position:absolute;inset:0;z-index:-1;overflow:hidden;border-radius:inherit;pointer-events:none;background:radial-gradient(55% 90% at 90% -10%,rgba(255,222,140,.2),transparent 62%),radial-gradient(45% 80% at 0% 115%,rgba(255,255,255,.09),transparent 60%)}
-.xm-eb{font:500 13px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.85;margin-bottom:12px}
-.xm-cd{display:flex;gap:8px}
-.xm-cd div{min-width:74px;padding:14px 8px 11px;border-radius:16px;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);text-align:center}
-.xm-cd b{display:block;font:600 clamp(26px,3vw,36px)/1 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.xm-cd span{display:block;margin-top:7px;font-size:12px;opacity:.85}
 .xm-band h2{font-size:clamp(26px,3.2vw,40px);line-height:1.1;letter-spacing:-.025em;text-wrap:balance}
 .xm-band-c p{margin-top:10px;font-size:clamp(16px,1.4vw,19px);line-height:1.45;opacity:.92;max-width:46ch;text-wrap:pretty}
 .xm-band-c .pill{margin-top:20px;background:var(--xm-go);color:var(--xm-goc);font-weight:600}
-.xm-band.ny .xm-band-in{grid-template-columns:1fr;text-align:center;justify-items:center}
 
 .xm-old{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:4px;font-size:.56em;font-weight:500;letter-spacing:-.01em;color:var(--muted)}
 .xm-old s{text-decoration-color:var(--xm-btn);text-decoration-thickness:2px}
@@ -122,10 +116,6 @@ html.xm footer{background:#fff}
 .xm-sw{position:fixed;left:12px;bottom:12px;z-index:70;display:flex;flex-wrap:wrap;max-width:calc(100vw - 24px);gap:4px;padding:5px;border-radius:14px;background:#0b0b0b;color:#fff;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .xm-sw a{padding:6px 10px;border-radius:10px;color:inherit;opacity:.65;white-space:nowrap}
 .xm-sw a[aria-current]{background:#fff;color:#0b0b0b;opacity:1}
-@media (max-width:760px){
-  .xm-band-in{grid-template-columns:1fr}
-  .xm-cd div{flex:1;min-width:0}
-}
 @media (max-width:700px){.xm-chip{font-size:14px}.xm-sw{bottom:78px}.xm-moon{top:76px}}
 @media (prefers-reduced-motion: reduce){.xm-chip,.xm-gar .b,.xm-li,.xm-sg,.xm-cap{animation:none}.xm-gl{animation:none;opacity:.6;transform:none}}
 `;
@@ -686,35 +676,17 @@ if(LOGO){
   if(mark){const im=new Image();im.alt='';im.className='xm-logo';im.onload=()=>mark.replaceWith(im);im.src=LOGO}
 }
 
-/* святковий блок перед цінами: відлік до Нового року і кнопка */
+/* святковий блок перед цінами: прототип безкоштовно і кнопка (без відліку: у тесті він виглядав як тиск розпродажу) */
 const prices=document.getElementById('prices');
 if(prices){
-  const pl=(n,a,b,c)=>{const m=n%100,k=n%10;return m>10&&m<15?c:k===1?a:k>1&&k<5?b:c};
-  const U=[['день','дні','днів'],['година','години','годин'],['хвилина','хвилини','хвилин'],['секунда','секунди','секунд']];
   let text='Прототип безкоштовно: спершу дивитесь, потім вирішуєте.';
   if(OFFER)text=`${who}: знижка ${OFFER.pct}% на сайт або бота до ${OFFER.until}. Прототип безкоштовно.`;
   else if(hasFirst)text=`${who}: розробка на 20% дешевше для першого клієнта у вашій ніші. Прототип безкоштовно.`;
-  const band=$('section','xm-band',`<div class="wrap"><div class="xm-band-in"><div class="xm-band-bg" aria-hidden="true"></div><div class="xm-band-t"><p class="xm-eb">До Нового року</p><div class="xm-cd" role="timer">${U.map(()=>'<div><b>0</b><span></span></div>').join('')}</div></div><div class="xm-band-c"><h2 id="xm-h">Новий рік із новим сайтом</h2><p></p><a class="pill" target="_blank" rel="noopener">Хочу прототип</a></div></div></div>`);
+  const band=$('section','xm-band',`<div class="wrap"><div class="xm-band-in"><div class="xm-band-bg" aria-hidden="true"></div><div class="xm-band-c"><h2 id="xm-h">${new Date()<NY?'Новий рік із новим сайтом':'З Новим роком!'}</h2><p></p><a class="pill" target="_blank" rel="noopener">Хочу прототип</a></div></div></div>`);
   band.setAttribute('aria-labelledby','xm-h');
   band.querySelector('.xm-band-c p').textContent=text;
   band.querySelector('.pill').href=bot;
   prices.before(band);
-  const cells=[...band.querySelectorAll('.xm-cd div')];
-  let timer=0;
-  const tick=()=>{
-    const s=Math.floor((NY-new Date())/1000);
-    if(s<=0){
-      clearInterval(timer);
-      band.classList.add('ny');band.querySelector('.xm-band-t').remove();
-      band.querySelector('h2').textContent='З Новим роком!';
-      return;
-    }
-    [Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60].forEach((n,i)=>{
-      cells[i].firstChild.textContent=i?String(n).padStart(2,'0'):n;
-      cells[i].lastChild.textContent=pl(n,...U[i]);
-    });
-  };
-  timer=setInterval(tick,1000);tick();
 }
 
 /* зимовий краєвид і побажання перед підвалом */
